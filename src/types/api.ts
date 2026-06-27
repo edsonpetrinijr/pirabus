@@ -69,6 +69,10 @@ export interface PlannerRoute {
   DtChegada: string;
   TarifaTotal: string;
   Passos: PlannerStep[];
+  WalkToStopMin: number;
+  WalkFromStopMin: number;
+  BoardingStop: { name: string; lat: number; lng: number } | null;
+  AlightingStop: { name: string; lat: number; lng: number } | null;
 }
 
 export interface PlannerResult {

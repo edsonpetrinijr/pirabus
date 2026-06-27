@@ -61,9 +61,9 @@ export function HomeVehicleMap() {
     return () => clearInterval(interval);
   }, [favorites]);
 
-  // Initialize map
+  // Initialize map — depends on favorites so it runs AFTER the map div appears in DOM
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (favorites.length === 0 || !mapRef.current || mapInstance.current) return;
     let cancelled = false;
 
     (async () => {
@@ -71,7 +71,6 @@ export function HomeVehicleMap() {
       await import("leaflet/dist/leaflet.css");
       if (cancelled || mapInstance.current) return;
 
-      // Center on Piracicaba
       const map = L.map(mapRef.current!, { zoomControl: false, attributionControl: false })
         .setView([-22.7253, -47.6476], 13);
       mapInstance.current = map;
@@ -89,9 +88,10 @@ export function HomeVehicleMap() {
       if (mapInstance.current) {
         (mapInstance.current as { remove: () => void }).remove();
         mapInstance.current = null;
+        vehicleLayerRef.current = null;
       }
     };
-  }, []);
+  }, [favorites]);
 
   // Update vehicle markers
   useEffect(() => {
