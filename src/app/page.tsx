@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { getRoutes } from "@/lib/mobilibus";
 import { RouteCard } from "@/components/RouteCard";
+import { HomeVehicleMap } from "@/components/HomeVehicleMap";
 import type { Route } from "@/types/api";
-
-async function FavoriteSection() {
-  // Rendered server-side — favorites read client-side in RouteCard
-  return null;
-}
 
 export default async function Home() {
   let routes: Route[] = [];
@@ -22,8 +18,11 @@ export default async function Home() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">🚌 PiraBus</h1>
-        <p className="text-slate-400 text-sm mt-1">Transporte público de Piracicaba</p>
+        <p className="text-slate-400 text-sm mt-0.5">Transporte público de Piracicaba</p>
       </div>
+
+      {/* Live vehicle map for favorite lines */}
+      <HomeVehicleMap />
 
       <Link
         href="/planner"
@@ -39,9 +38,7 @@ export default async function Home() {
 
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
-            Todas as linhas
-          </h2>
+          <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">Todas as linhas</h2>
           <span className="text-xs text-slate-500">{routes.length} linhas</span>
         </div>
 

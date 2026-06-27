@@ -43,10 +43,13 @@ export interface TripStop {
 }
 
 export interface Vehicle {
+  vehicleId: string;
   lat: number;
   lng: number;
-  heading?: number;
-  speed?: number;
+  heading: number;
+  delay: number;
+  percTravelled: number;
+  positionTime: string;
 }
 
 export interface PlannerStep {
