@@ -1,0 +1,73 @@
+export interface Route {
+  id: number;
+  lineNumber: string;
+  name: string;
+}
+
+export interface Stop {
+  stopId: number;
+  name: string;
+  lat: number;
+  lng: number;
+}
+
+export interface Departure {
+  dep: string;
+  arr: string;
+}
+
+export interface Service {
+  days: boolean[];
+  departures: Departure[];
+}
+
+export interface Direction {
+  desc: string;
+  services: Service[];
+}
+
+export interface Trip {
+  tripId: number;
+}
+
+export interface Timetable {
+  directions: Direction[];
+  trips?: Trip[];
+}
+
+export interface TripStop {
+  stopId: number;
+  name: string;
+  lat: number;
+  lng: number;
+}
+
+export interface Vehicle {
+  lat: number;
+  lng: number;
+  heading?: number;
+  speed?: number;
+}
+
+export interface PlannerStep {
+  IdOrigem: number;
+  IdDestino: number;
+  IdLinha: number;
+  IdTrajeto: number;
+  Sentido: boolean;
+  DtSaida: string;
+  DtChegada: string;
+}
+
+export interface PlannerRoute {
+  IdOrigem: number;
+  IdDestino: number;
+  DtSaida: string;
+  DtChegada: string;
+  TarifaTotal: string;
+  Passos: PlannerStep[];
+}
+
+export interface PlannerResult {
+  Rotas: PlannerRoute[];
+}
