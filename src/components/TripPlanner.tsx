@@ -44,7 +44,7 @@ function RouteResult({ route, arrivalTarget }: { route: PlannerRoute; arrivalTar
           <span className="text-red-400 font-bold text-lg">{formatTime(route.DtChegada)}</span>
         </div>
         <span className="text-xs text-slate-400 bg-white/5 px-2 py-1 rounded-lg">
-          {totalMin} min · {route.Passos.length} linha{route.Passos.length > 1 ? "s" : ""}
+          {totalMin} min · {route.Passos.map(p => p.NumeroLinha).join(" + ")}
         </span>
       </div>
 
@@ -52,17 +52,22 @@ function RouteResult({ route, arrivalTarget }: { route: PlannerRoute; arrivalTar
         <WalkSegment minutes={route.WalkToStopMin ?? 0} stopName={route.BoardingStop?.name} direction="to" />
 
         {route.Passos.map((step, i) => (
-          <div key={i} className="flex items-center gap-2 text-sm">
-            <span className="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">
-              {step.IdLinha}
+          <div key={i} className="flex items-start gap-2 text-sm">
+            <span className="mt-0.5 min-w-[2.5rem] h-7 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0 px-1">
+              {step.NumeroLinha}
             </span>
-            <div className="flex-1">
-              <span className="text-white font-medium">Linha {step.IdLinha}</span>
-              <span className="text-slate-500 ml-2 text-xs tabular-nums">
-                {formatTime(step.DtSaida)} → {formatTime(step.DtChegada)}
-              </span>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-white font-semibold">Linha {step.NumeroLinha}</span>
+                <span className="text-xs text-slate-500 tabular-nums">
+                  {formatTime(step.DtSaida)} → {formatTime(step.DtChegada)}
+                </span>
+                <span className="text-xs text-slate-500 ml-auto">{durationMin(step.DtSaida, step.DtChegada)} min</span>
+              </div>
+              {step.Destino && (
+                <p className="text-xs text-slate-500 truncate">sentido {step.Destino}</p>
+              )}
             </div>
-            <span className="text-xs text-slate-500">{durationMin(step.DtSaida, step.DtChegada)} min</span>
           </div>
         ))}
 

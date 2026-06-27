@@ -68,27 +68,41 @@ export async function POST(req: Request) {
       );
     }
 
-    // Enrich each route with walking times using Pontos stop coordinates
+    // Build lookup maps
     const pontoMap = new Map<number, { Latitude: number; Longitude: number; Descricao: string }>(
       (data.Pontos ?? []).map((p: { Id: number; Latitude: number; Longitude: number; Descricao: string }) => [p.Id, p])
     );
 
+    // Trajeto key: IdLinha-IdTrajeto → { NumeroLinha, NomePontoPorSentido (direction terminal) }
+    type TrajetoInfo = { NumeroLinha: string; NomePontoPorSentido: string; NomeTrajeto: string };
+    const trajetoMap = new Map<string, TrajetoInfo>(
+      (data.Trajetos ?? []).map((t: TrajetoInfo & { IdLinha: number; IdTrajeto: number }) => [
+        `${t.IdLinha}-${t.IdTrajeto}`,
+        { NumeroLinha: String(parseInt(t.NumeroLinha, 10)), NomePontoPorSentido: t.NomePontoPorSentido, NomeTrajeto: t.NomeTrajeto },
+      ])
+    );
+
     if (data.Rotas) {
-      data.Rotas = data.Rotas.map((rota: { Passos: Array<{ IdOrigem: number; IdDestino: number }> }) => {
+      type RawPasso = { IdOrigem: number; IdDestino: number; IdLinha: number; IdTrajeto: number; DtSaida: string; DtChegada: string };
+      data.Rotas = data.Rotas.map((rota: { Passos: RawPasso[] }) => {
         const firstStep = rota.Passos[0];
         const lastStep = rota.Passos[rota.Passos.length - 1];
         const boardingStop = pontoMap.get(firstStep?.IdOrigem);
         const alightingStop = pontoMap.get(lastStep?.IdDestino);
 
         const walkToStopKm = boardingStop
-          ? haversineKm(originLat, originLng, boardingStop.Latitude, boardingStop.Longitude)
-          : 0;
+          ? haversineKm(originLat, originLng, boardingStop.Latitude, boardingStop.Longitude) : 0;
         const walkFromStopKm = alightingStop
-          ? haversineKm(alightingStop.Latitude, alightingStop.Longitude, destLat, destLng)
-          : 0;
+          ? haversineKm(alightingStop.Latitude, alightingStop.Longitude, destLat, destLng) : 0;
+
+        const enrichedPassos = rota.Passos.map((p) => {
+          const t = trajetoMap.get(`${p.IdLinha}-${p.IdTrajeto}`);
+          return { ...p, NumeroLinha: t?.NumeroLinha ?? String(p.IdLinha), Destino: t?.NomePontoPorSentido ?? "" };
+        });
 
         return {
           ...rota,
+          Passos: enrichedPassos,
           WalkToStopMin: walkMinutes(walkToStopKm),
           WalkFromStopMin: walkMinutes(walkFromStopKm),
           BoardingStop: boardingStop ? { name: boardingStop.Descricao, lat: boardingStop.Latitude, lng: boardingStop.Longitude } : null,

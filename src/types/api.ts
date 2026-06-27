@@ -60,6 +60,8 @@ export interface PlannerStep {
   Sentido: boolean;
   DtSaida: string;
   DtChegada: string;
+  NumeroLinha: string;
+  Destino: string;
 }
 
 export interface PlannerRoute {
