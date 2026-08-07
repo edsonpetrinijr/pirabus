@@ -23,8 +23,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className="h-full">
-      <body className="min-h-full bg-slate-900 text-slate-100 pb-20">
-        <main className="max-w-lg mx-auto px-4 pt-6">
+      <body className="min-h-full bg-[#0f172a] text-[#f1f5f9] pb-12">
+        <main className="max-w-lg mx-auto">
           {children}
         </main>
         <BottomNav />

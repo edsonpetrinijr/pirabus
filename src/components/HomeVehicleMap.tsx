@@ -118,14 +118,23 @@ export function HomeVehicleMap() {
   }, [vehicles]);
 
   return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between mb-2">
-        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">Ao vivo</h2>
-        <span className="text-xs text-green-400">
-          {loading ? "Carregando..." : `🟢 ${liveCount} ônibus`}
-        </span>
+    <div className="relative w-full h-full">
+      <div ref={mapRef} className="w-full h-full" />
+
+      {/* Live badge */}
+      <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-[#0f172a]/80 px-2 py-1 rounded z-[1000]">
+        <div className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
+        <span className="mono text-[10px] text-[#06b6d4] tracking-wide">AO VIVO</span>
+        {!loading && liveCount > 0 && (
+          <span className="mono text-[10px] text-[#94a3b8] ml-1">{liveCount} ônibus</span>
+        )}
       </div>
-      <div ref={mapRef} className="w-full h-56 rounded-xl overflow-hidden" />
+
+      {loading && (
+        <div className="absolute inset-0 bg-[#1e293b] flex items-center justify-center">
+          <span className="text-xs text-[#94a3b8]">Carregando mapa...</span>
+        </div>
+      )}
     </div>
   );
 }

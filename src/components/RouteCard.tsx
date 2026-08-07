@@ -2,25 +2,27 @@
 import Link from "next/link";
 import type { Route } from "@/types/api";
 import { useFavorites } from "@/hooks/useFavorites";
+import { LineChip } from "@/components/LineChip";
+import { Star } from "lucide-react";
 
 export function RouteCard({ route }: { route: Route }) {
   const { isFavorite, toggle } = useFavorites();
   const fav = isFavorite(route.id);
 
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-3 hover:bg-white/10 transition-colors">
-      <span className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-500/20 text-blue-400 font-bold text-sm flex items-center justify-center text-center leading-tight">
-        {route.lineNumber}
-      </span>
+    <div className="flex items-center gap-3 px-3 py-3 hover:bg-white/[0.04] transition-colors">
+      <LineChip lineNumber={route.lineNumber} />
       <Link href={`/routes/${route.id}`} className="flex-1 min-w-0">
-        <p className="text-white font-medium truncate">{route.name}</p>
+        <p className="text-sm font-medium text-[#f1f5f9] truncate">{route.name}</p>
       </Link>
       <button
         onClick={() => toggle(route)}
         aria-label={fav ? "Remover favorito" : "Adicionar favorito"}
-        className="text-xl transition-transform active:scale-75"
+        className={`w-10 h-10 flex items-center justify-center transition-colors ${
+          fav ? "text-[#f59e0b]" : "text-[#475569] hover:text-[#94a3b8]"
+        }`}
       >
-        {fav ? "⭐" : "☆"}
+        <Star className={`w-4 h-4 ${fav ? "fill-current" : ""}`} />
       </button>
     </div>
   );

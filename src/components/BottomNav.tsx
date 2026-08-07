@@ -1,31 +1,32 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Grid, List, MapPin } from "lucide-react";
 
-const items = [
-  { href: "/", label: "Início", icon: "🏠" },
-  { href: "/routes", label: "Linhas", icon: "🚌" },
-  { href: "/planner", label: "Planejar", icon: "🗺️" },
+const navItems = [
+  { href: "/", icon: Grid, label: "Home" },
+  { href: "/routes", icon: List, label: "Linhas" },
+  { href: "/planner", icon: MapPin, label: "Planejar" },
 ];
 
 export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur border-t border-white/10 pb-safe">
-      <div className="flex max-w-lg mx-auto">
-        {items.map((item) => {
-          const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+    <nav className="fixed bottom-0 left-0 right-0 z-50 h-12 bg-[#1e293b] border-t border-[rgba(255,255,255,0.08)]">
+      <div className="max-w-lg mx-auto h-full flex items-center justify-around">
+        {navItems.map(({ href, icon: Icon, label }) => {
+          const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
           return (
             <Link
-              key={item.href}
-              href={item.href}
-              className={`flex-1 flex flex-col items-center gap-0.5 py-3 text-xs transition-colors ${
-                active ? "text-blue-400" : "text-slate-500 hover:text-slate-300"
+              key={href}
+              href={href}
+              className={`flex flex-col items-center justify-center gap-0.5 px-6 py-1 transition-colors ${
+                isActive ? "text-[#3b82f6]" : "text-[#94a3b8] hover:text-[#f1f5f9]"
               }`}
             >
-              <span className="text-xl leading-none">{item.icon}</span>
-              {item.label}
+              <Icon className="w-5 h-5" />
+              {isActive && <span className="text-[10px] font-medium">{label}</span>}
             </Link>
           );
         })}
